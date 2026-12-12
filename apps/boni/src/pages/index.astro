@@ -1,0 +1,157 @@
+---
+import { Image, getImage } from 'astro:assets';
+import '../styles/global.css';
+import License from '../components/License.astro';
+import rappelOrdre from '../assets/stickers/rappel-ordre.png';
+import pistePasParking from '../assets/stickers/piste-pas-parking.png';
+import attaqueVelo from '../assets/stickers/attaque-velo.png';
+import heureuxArcEnCiel from '../assets/stickers/heureux-arc-en-ciel.png';
+import joliCreneau from '../assets/stickers/joli-creneau.png';
+import heureuxPopRetro from '../assets/stickers/heureux-pop-retro.png';
+
+const stickers = [
+  {
+    image: rappelOrdre,
+    title: 'Rappel à l’ordre : pied à terre',
+    text: 'On demande souvent au cycliste de mettre pied à terre. Ici, le rappel vaut aussi pour l’automobiliste, qui pousse sa voiture.',
+  },
+  {
+    image: pistePasParking,
+    title: 'Une piste n’est pas un parking, bisous',
+    text: 'Pour les véhicules garés sur une piste cyclable. Le message est ferme, la signature est tendre.',
+  },
+  {
+    image: heureuxArcEnCiel,
+    title: 'Heureux en vélo',
+    text: 'Aucun reproche ici, juste le plaisir de rouler. Version arc-en-ciel années 90.',
+  },
+  {
+    image: joliCreneau,
+    title: 'Joli créneau sur une piste cyclable',
+    text: 'Un compliment ironique pour un stationnement réussi, mais au mauvais endroit.',
+  },
+  {
+    image: heureuxPopRetro,
+    title: 'Heureux en vélo',
+    text: 'Le même message, en couleurs pop rétro.',
+  },
+];
+
+const sticker_affiche = [
+
+  {
+    image: attaqueVelo,
+    title: 'L’attaque du vélo tueur',
+    text: 'Une fausse affiche de film d’horreur : la panique devant le vélo, et le compteur du sticker, « 0 personnes tuées, source ONISR ».',
+  }
+]
+
+// full-res url via getImage: keeps base in dev and build
+const withFull = (items: typeof stickers) =>
+  Promise.all(items.map(async (item) => ({ ...item, full: (await getImage({ src: item.image, format: 'png' })).src })));
+
+const sections = [
+  { title: 'Stickers', items: await withFull(stickers), license: true },
+  { title: 'Affiche', items: await withFull(sticker_affiche) },
+];
+
+// print size in mm from pixels at 300 dpi
+const mm = (px: number) => `${((px / 300) * 25.4).toFixed(2)}mm`;
+const sheet = sections.flatMap((section) => section.items);
+
+// prefix internal links with base
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>b.o.n.i.</title>
+    <script is:inline>
+      // set theme before paint: saved choice, else system
+      const saved = localStorage.getItem('theme');
+      document.documentElement.classList.toggle('dark', saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+    </script>
+  </head>
+  <body class="min-h-screen bg-neutral-50 text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
+    <header class="mx-auto flex max-w-4xl items-center justify-between px-6 py-8">
+      <a href={base} class="font-mono text-sm tracking-widest hover:underline">b.o.n.i.</a>
+      <button type="button" data-theme-toggle aria-label="Changer de thème clair ou sombre" title="Thème clair / sombre" class="cursor-pointer text-neutral-400 hover:text-neutral-900 dark:text-neutral-600 dark:hover:text-neutral-100">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+          <path class="dark:hidden" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+          <g class="hidden dark:block">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </g>
+        </svg>
+      </button>
+    </header>
+    <main class="mx-auto max-w-4xl px-6 py-16">
+      <h1 class="text-5xl font-bold tracking-tight">b.o.n.i.</h1>
+      <p class="mt-4 max-w-2xl text-lg">
+        B.O.N.I. <span class="italic text-neutral-600 dark:text-neutral-400">sigle</span>{' '}<span class="font-mono text-neutral-600 dark:text-neutral-400">[bo.ni]</span>: Signifiant Bien Obtus Non Intelligent.
+      </p>
+      <p class="mt-10 max-w-2xl text-lg">
+        Que faire lorsqu’on trouve la mesure « Pied-à-Terre » de M. le maire Julien BONY particulièrement absurde ?
+      </p>
+      <p class="mt-2 max-w-2xl text-lg font-semibold">
+        Réponse : ... avec des stickers à la hauteur de la mesure !
+      </p>
+      <p class="mt-6 max-w-2xl border-l-2 border-neutral-300 pl-4 text-neutral-600 dark:border-neutral-700 dark:text-neutral-400">
+        Mise en contexte : “Les messages sur les stickers sont-ils Bien Obtus, Non Intelligent, ou est-ce plutôt la mise en place du pied-à-terre ?”
+      </p>
+      <div class="mt-10">
+        <button type="button" data-print-sheet class="cursor-pointer rounded-md bg-neutral-900 px-4 py-2 font-semibold text-neutral-50 hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300">
+          Imprimer une planche
+        </button>
+        <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+          Format A4, 300 dpi. Dans la fenêtre d’impression, choisir l’échelle 100 % (taille réelle).
+        </p>
+      </div>
+      {sections.map((section) => (
+        <section class="mt-16">
+          <h2 class="text-2xl font-bold tracking-tight">{section.title}</h2>
+          {section.license && <div class="mt-2"><License /></div>}
+          <ul class="mt-8 space-y-12">
+            {section.items.map((sticker) => (
+              <li class="grid items-center gap-6 sm:grid-cols-2">
+                <a href={sticker.full} title="Ouvrir en pleine résolution" class="cursor-zoom-in">
+                  <Image src={sticker.image} alt={sticker.title} width={560} class="h-auto max-h-96 w-full object-contain" />
+                </a>
+                <div>
+                  <h3 class="text-xl font-semibold">{sticker.title}</h3>
+                  <p class="mt-2 text-neutral-600 dark:text-neutral-400">{sticker.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </main>
+    <footer class="mx-auto max-w-4xl px-6 py-8">
+      <License />
+    </footer>
+    <div data-sheet class="hidden flex-wrap content-start gap-[2mm]">
+      {sheet.map((sticker) => (
+        <img data-src={sticker.full} alt={sticker.title} class="break-inside-avoid" style={`width:${mm(sticker.image.width)};height:${mm(sticker.image.height)}`} />
+      ))}
+    </div>
+    <script>
+      const root = document.documentElement;
+      document.querySelector('[data-print-sheet]')?.addEventListener('click', async () => {
+        const images = [...document.querySelectorAll<HTMLImageElement>('[data-sheet] img')];
+        // load full-res files only when printing
+        await Promise.all(images.map((img) => ((img.src ||= img.dataset.src!), img.decode())));
+        root.classList.add('printing-sheet');
+        window.print();
+      });
+      document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+        localStorage.setItem('theme', root.classList.toggle('dark') ? 'dark' : 'light');
+      });
+      window.addEventListener('afterprint', () => root.classList.remove('printing-sheet'));
+    </script>
+    <script is:inline data-goatcounter="https://caractereinformatif.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  </body>
+</html>

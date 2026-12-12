@@ -1,0 +1,9 @@
+{
+  "name": "caractereinformatif.fr",
+  "private": true,
+  "packageManager": "pnpm@11.22.0",
+  "scripts": {
+    "dev": "pnpm --filter boni dev",
+    "build": "pnpm -r build"
+  }
+}
