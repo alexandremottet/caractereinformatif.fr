@@ -4,6 +4,7 @@
   "packageManager": "pnpm@11.22.0",
   "scripts": {
     "dev": "pnpm --filter boni dev",
-    "build": "pnpm -r build"
+    "dev:home": "pnpm --filter home dev",
+    "build": "pnpm --filter home build && pnpm --filter '!home' -r build"
   }
 }
