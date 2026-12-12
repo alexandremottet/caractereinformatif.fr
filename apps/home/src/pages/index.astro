@@ -11,5 +11,11 @@ import '../styles/global.css';
   </head>
   <body class="grid min-h-screen place-items-center bg-neutral-50 text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
     <a href="/boni/" class="font-mono text-2xl tracking-widest hover:underline">b.o.n.i.</a>
+    <script is:inline>
+      // page view recorded by the alwaysdata access log
+      if (location.hostname === 'caractereinformatif.fr') {
+        new Image().src = 'https://caractereinformatif.alwaysdata.net/hit.gif?p=' + encodeURIComponent(location.pathname) + '&r=' + encodeURIComponent(document.referrer);
+      }
+    </script>
   </body>
 </html>

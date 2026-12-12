@@ -152,6 +152,11 @@ const base = import.meta.env.BASE_URL;
       });
       window.addEventListener('afterprint', () => root.classList.remove('printing-sheet'));
     </script>
-    <script is:inline data-goatcounter="https://caractereinformatif.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script is:inline>
+      // page view recorded by the alwaysdata access log
+      if (location.hostname === 'caractereinformatif.fr') {
+        new Image().src = 'https://caractereinformatif.alwaysdata.net/hit.gif?p=' + encodeURIComponent(location.pathname) + '&r=' + encodeURIComponent(document.referrer);
+      }
+    </script>
   </body>
 </html>
