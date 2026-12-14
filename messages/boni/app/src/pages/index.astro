@@ -1,39 +1,79 @@
 ---
-import { Image, getImage } from 'astro:assets';
-import '../styles/global.css';
-import ThemeScript from 'theme-toggle/ThemeScript.astro';
-import ThemeToggle from 'theme-toggle/ThemeToggle.astro';
-import License from '../components/License.astro';
-import { stickers, versions, stickersHeureux, affiches, type Sticker } from '../data/stickers';
+import { Image, getImage } from "astro:assets";
+import "../styles/global.css";
+import ThemeScript from "theme-toggle/ThemeScript.astro";
+import ThemeToggle from "theme-toggle/ThemeToggle.astro";
+import License from "../components/License.astro";
+import {
+  stickers,
+  versions,
+  stickersHeureux,
+  affiches,
+  type Sticker,
+} from "../data/stickers";
 
 // full-res url via getImage: keeps base in dev and build
 const withFull = (items: Sticker[]) =>
-  Promise.all(items.map(async (item) => ({ ...item, full: (await getImage({ src: item.image, format: 'png' })).src })));
+  Promise.all(
+    items.map(async (item) => ({
+      ...item,
+      full: (await getImage({ src: item.image, format: "png" })).src,
+    })),
+  );
 
 const heureux = await withFull(stickersHeureux);
 
 // print: sheet id, see data/stickers
 const sections = [
-  { title: 'Stickers', license: true, print: 'stickers', unit: 'ce sticker', groups: [{ items: await withFull(stickers) }] },
   {
-    title: 'Heureux·ses en vélo',
+    title: "Stickers",
     license: true,
-    print: 'en-velo',
-    unit: 'ce sticker',
-    groups: versions.map(({ id, label }) => ({ title: label, print: id, items: heureux.filter((item) => item.version === id) })),
+    print: "stickers",
+    unit: "ce sticker",
+    groups: [{ items: await withFull(stickers) }],
   },
-  { title: 'Affiche', print: 'affiches', unit: 'cette affiche', groups: [{ items: await withFull(affiches) }] },
+  {
+    title: "Heureux·ses en vélo",
+    license: true,
+    print: "en-velo",
+    unit: "ce sticker",
+    groups: versions.map(({ id, label }) => ({
+      title: label,
+      print: id,
+      items: heureux.filter((item) => item.version === id),
+    })),
+  },
+  {
+    title: "Affiche",
+    print: "affiches",
+    unit: "cette affiche",
+    groups: [{ items: await withFull(affiches) }],
+  },
 ];
 
-// newest first; text is html, so links are allowed
-const updates = [{ date: '2026-12-14', text: 'Ajout des versions Heureuses et Heureux·ses grâce au rappel de <a href="https://www.instagram.com/osezlefeminisme63/">@osezlefeminisme63</a>.' }];
-const longDate = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' });
+// add new entries at the end, shown newest first; text is html, so links are allowed
+const updates = [
+  {
+    date: "2026-12-14",
+    text: 'Ajout des versions Heureuses et Heureux·ses grâce au rappel de <a href="https://www.instagram.com/osezlefeminisme63/">@osezlefeminisme63</a>.',
+  },
+  {
+    date: "2026-12-14",
+    text: "Correction d'erreurs d'écriture et mise à jour de la présentation de la page.",
+  },
+];
+const longDate = new Intl.DateTimeFormat("fr-FR", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
 
-const printButton = 'rounded-md border border-neutral-300 px-3 py-1 text-sm font-semibold hover:bg-neutral-200 dark:border-neutral-700 dark:hover:bg-neutral-800';
+const printButton =
+  "rounded-md border border-neutral-300 px-3 py-1 text-sm font-semibold hover:bg-neutral-200 dark:border-neutral-700 dark:hover:bg-neutral-800";
 
 // prefix internal links with base
 const base = import.meta.env.BASE_URL;
-const sheetUrl = (id: string) => `${base.replace(/\/$/, '')}/planches/${id}.pdf`;
+const sheetUrl = (id: string) =>
+  `${base.replace(/\/$/, "")}/planches/${id}.pdf`;
 ---
 
 <!doctype html>
@@ -41,61 +81,110 @@ const sheetUrl = (id: string) => `${base.replace(/\/$/, '')}/planches/${id}.pdf`
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/png" href={`${base.replace(/\/$/, '')}/favicon.png`} />
+    <link
+      rel="icon"
+      type="image/png"
+      href={`${base.replace(/\/$/, "")}/favicon.png`}
+    />
     <title>b.o.n.i. - bien obtus non intelligent</title>
     <ThemeScript />
   </head>
   <body class="min-h-screen bg-neutral-50 text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
     <header class="mx-auto flex max-w-4xl items-center justify-between px-6 py-8">
-      <a href={base} class="font-mono text-sm tracking-widest hover:underline">b.o.n.i. - bien obtus non intelligent</a>
+      <a href={base} class="font-mono text-sm tracking-widest hover:underline">
+        b.o.n.i. - bien obtus non intelligent
+      </a>
       <ThemeToggle />
     </header>
     <main class="mx-auto max-w-4xl px-6 py-16">
       <h1 class="text-5xl font-bold tracking-tight">b.o.n.i.</h1>
       <p class="mt-4 max-w-2xl text-lg">
-        B.O.N.I. <span class="italic text-neutral-600 dark:text-neutral-400">sigle</span>{' '}<span class="font-mono text-neutral-600 dark:text-neutral-400">[bo.ni]</span>: Signifiant Bien Obtus Non Intelligent.
+        B.O.N.I.{" "}
+        <span class="italic text-neutral-600 dark:text-neutral-400">sigle</span>{" "}
+        <span class="font-mono text-neutral-600 dark:text-neutral-400">
+          [bo.ni]
+        </span>
+        : Signifiant Bien Obtus Non Intelligent.
       </p>
       <p class="mt-10 max-w-2xl text-lg">
-        Que faire lorsque je trouve que la mesure « Pied-à-Terre » de M. le maire Julien BONY estparticulièrement absurde ?
+        Que faire lorsque je trouve que la mesure « Pied-à-Terre » de M. le
+        maire Julien BONY est particulièrement absurde ?
       </p>
       <p class="mt-2 max-w-2xl text-lg font-semibold">
         Des stickers à la hauteur de la mesure.
       </p>
+      <p class="mt-2 max-w-2xl text-lg font-semibold">
+        La collection "Bien Obtus Non Intelligent" essaye de répondre à cette
+        mesure avec des messages très tranchés, cherchant des fois à éduquer en
+        étant intelligents ... mais pas toujours.
+      </p>
       <div class="mt-10">
-        <a href={sheetUrl('complete')} class="inline-block rounded-md bg-neutral-900 px-4 py-2 font-semibold text-neutral-50 hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300">
+        <a
+          href={sheetUrl("complete")}
+          class="inline-block rounded-md bg-neutral-900 px-4 py-2 font-semibold text-neutral-50 hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300"
+        >
           Planche complète (PDF)
         </a>
         <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
-          PDF au format A4, 300 dpi. À imprimer à l’échelle 100 % (taille réelle).
+          PDF au format A4, 300 dpi. À imprimer à l’échelle 100 % (taille
+          réelle).
         </p>
       </div>
       {sections.map((section) => (
         <section class="mt-16">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <h2 class="text-2xl font-bold tracking-tight">{section.title}</h2>
-            <a href={sheetUrl(section.print)} class={printButton}>Planche de la section (PDF)</a>
+            <a href={sheetUrl(section.print)} class={printButton}>
+              Planche de la section (PDF)
+            </a>
           </div>
-          {section.license && <div class="mt-2"><License /></div>}
+          {section.license && (
+            <div class="mt-2">
+              <License />
+            </div>
+          )}
           {section.groups.map((group) => {
-            const Title = group.title ? 'h4' : 'h3';
+            const Title = group.title ? "h4" : "h3";
             return (
               <>
                 {group.title && (
                   <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-b border-neutral-300 pb-2 dark:border-neutral-700">
-                    <h3 class="text-xl font-bold tracking-tight">{group.title}</h3>
-                    <a href={sheetUrl(group.print)} class={printButton}>Planche de cette version (PDF)</a>
+                    <h3 class="text-xl font-bold tracking-tight">
+                      {group.title}
+                    </h3>
+                    <a href={sheetUrl(group.print)} class={printButton}>
+                      Planche de cette version (PDF)
+                    </a>
                   </div>
                 )}
                 <ul class="mt-8 space-y-12">
                   {group.items.map((sticker) => (
                     <li class="grid items-center gap-6 sm:grid-cols-2">
-                      <a href={sticker.full} title="Ouvrir en pleine résolution" class="cursor-zoom-in">
-                        <Image src={sticker.image} alt={sticker.title} width={560} class="h-auto max-h-96 w-full object-contain" />
+                      <a
+                        href={sticker.full}
+                        title="Ouvrir en pleine résolution"
+                        class="cursor-zoom-in"
+                      >
+                        <Image
+                          src={sticker.image}
+                          alt={sticker.title}
+                          width={560}
+                          class="h-auto max-h-96 w-full object-contain"
+                        />
                       </a>
                       <div>
-                        <Title class="text-xl font-semibold">{sticker.title}</Title>
-                        <p class="mt-2 text-neutral-600 dark:text-neutral-400">{sticker.text}</p>
-                        <a href={sheetUrl(sticker.slug)} class:list={['mt-4 inline-block', printButton]}>Planche de {section.unit} (PDF)</a>
+                        <Title class="text-xl font-semibold">
+                          {sticker.title}
+                        </Title>
+                        <p class="mt-2 text-neutral-600 dark:text-neutral-400">
+                          {sticker.text}
+                        </p>
+                        <a
+                          href={sheetUrl(sticker.slug)}
+                          class:list={["mt-4 inline-block", printButton]}
+                        >
+                          Planche de {section.unit} (PDF)
+                        </a>
                       </div>
                     </li>
                   ))}
@@ -108,12 +197,20 @@ const sheetUrl = (id: string) => `${base.replace(/\/$/, '')}/planches/${id}.pdf`
       <section class="mt-16">
         <h2 class="text-2xl font-bold tracking-tight">Mises à jour</h2>
         <ul class="mt-8 space-y-2">
-          {updates.map((update) => (
-            <li class="[&_a]:underline [&_a]:hover:no-underline">
-              <time datetime={update.date} class="font-mono text-sm text-neutral-600 dark:text-neutral-400">{longDate.format(new Date(update.date))}</time>
-              {' '}: <span set:html={update.text} />
-            </li>
-          ))}
+          {[...updates]
+            .reverse()
+            .sort((a, b) => b.date.localeCompare(a.date))
+            .map((update) => (
+              <li class="[&_a]:underline [&_a]:hover:no-underline">
+                <time
+                  datetime={update.date}
+                  class="font-mono text-sm text-neutral-600 dark:text-neutral-400"
+                >
+                  {longDate.format(new Date(update.date))}
+                </time>{" "}
+                : <span set:html={update.text} />
+              </li>
+            ))}
         </ul>
       </section>
     </main>
@@ -122,8 +219,12 @@ const sheetUrl = (id: string) => `${base.replace(/\/$/, '')}/planches/${id}.pdf`
     </footer>
     <script is:inline>
       // page view recorded by the alwaysdata access log
-      if (location.hostname === 'caractereinformatif.fr') {
-        new Image().src = 'https://caractereinformatif.alwaysdata.net/hit.gif?p=' + encodeURIComponent(location.pathname) + '&r=' + encodeURIComponent(document.referrer);
+      if (location.hostname === "caractereinformatif.fr") {
+        new Image().src =
+          "https://caractereinformatif.alwaysdata.net/hit.gif?p=" +
+          encodeURIComponent(location.pathname) +
+          "&r=" +
+          encodeURIComponent(document.referrer);
       }
     </script>
   </body>
