@@ -5,6 +5,12 @@
   "scripts": {
     "dev": "pnpm --filter boni dev",
     "dev:home": "pnpm --filter home dev",
-    "build": "pnpm --filter home build && pnpm --filter '!home' -r build"
+    "build": "pnpm --filter home build && pnpm --filter '!home' -r build",
+    "changeset": "changeset",
+    "changeset:version": "changeset version",
+    "changeset:tag": "changeset git-tag"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0"
   }
 }
