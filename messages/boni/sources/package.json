@@ -1,0 +1,8 @@
+{
+  "name": "boni-sources",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "planche-mere.pcraft"
+  ]
+}

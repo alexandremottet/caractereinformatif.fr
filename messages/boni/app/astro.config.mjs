@@ -5,6 +5,6 @@ export default defineConfig({
   site: 'https://caractereinformatif.fr',
   base: '/boni',
   // shared root dist: one folder per sub-site
-  outDir: '../../dist/boni',
+  outDir: '../../../dist/boni',
   vite: { plugins: [tailwindcss()] },
 });
