@@ -2,18 +2,3 @@
 
 /* dark mode driven by .dark on <html> */
 @custom-variant dark (&:where(.dark, .dark *));
-
-@page {
-  size: A4;
-  margin: 6mm;
-}
-
-/* sheet mode: print only the sticker sheet */
-@media print {
-  .printing-sheet body > :not([data-sheet]) {
-    display: none;
-  }
-  .printing-sheet [data-sheet] {
-    display: flex;
-  }
-}

@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import ThemeScript from 'theme-toggle/ThemeScript.astro';
+import ThemeToggle from 'theme-toggle/ThemeToggle.astro';
 ---
 
 <!doctype html>
@@ -8,8 +10,10 @@ import '../styles/global.css';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>caractereinformatif.fr</title>
+    <ThemeScript />
   </head>
   <body class="grid min-h-screen place-items-center bg-neutral-50 text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
+    <ThemeToggle class="fixed right-6 top-8" />
     <a href="/boni/" class="font-mono text-2xl tracking-widest hover:underline">b.o.n.i.</a>
     <script is:inline>
       // page view recorded by the alwaysdata access log

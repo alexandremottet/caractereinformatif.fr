@@ -1,0 +1,10 @@
+{
+  "name": "theme-toggle",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./ThemeScript.astro": "./ThemeScript.astro",
+    "./ThemeToggle.astro": "./ThemeToggle.astro"
+  }
+}

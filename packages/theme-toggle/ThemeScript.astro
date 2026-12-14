@@ -1,0 +1,25 @@
+---
+// put in <head>: sets .dark on <html> before paint and wires every [data-theme-toggle]
+---
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const modes = ['light', 'dark', 'system'];
+    // light unless the visitor chose otherwise
+    const read = () => (modes.includes(localStorage.getItem('theme')) ? localStorage.getItem('theme') : 'light');
+    const apply = () => {
+      const mode = read();
+      root.dataset.themeMode = mode;
+      root.classList.toggle('dark', mode === 'dark' || (mode === 'system' && system.matches));
+    };
+    apply();
+    system.addEventListener('change', apply);
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('[data-theme-toggle]')) return;
+      localStorage.setItem('theme', modes[(modes.indexOf(read()) + 1) % modes.length]);
+      apply();
+    });
+  })();
+</script>
